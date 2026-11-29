@@ -1,0 +1,70 @@
+# TCL 50C715, Android TV 9 (SDK 28), V8-R851T02-LF1V645.018859.
+# Profil na podstawie 55C715 (V606). Wygaszacz Google pozostaje włączony na życzenie użytkownika.
+# Aktualizator firmware’u pozostaje wyłączony na życzenie właściciela, który nie korzysta już z aktualizacji.
+# Po restarcie V645 (29.11.2026) wszystkie 34 aktywne pozycje pozostały wyłączone.
+# Łącznie użytkownik 0 miał 58 wyłączonych pakietów, w tym 23 wyłączone już przed zastosowaniem profilu.
+# Pakiety odczytane na V645; opisy zależności przetestowanych tylko na V606 podają tę wersję.
+# Home po restarcie: CleanYourTV. Fabryczny com.google.android.tvlauncher wyłączono osobno.
+# Live TV i tuner/AV/HDMI: zachowaj com.tcl.tv i com.tcl.tvinput.
+# Apply: TV_HOST=<tv-ip> tools/disable.sh examples/_moje/50C715/debloat.txt
+# Undo: TV_HOST=<tv-ip> tools/restore.sh examples/_moje/50C715/debloat.txt
+
+# Raportowanie i konfiguracja
+com.tcl.bi                                      # 01. Analityka TCL; wyłącza ten składnik zbierania danych.
+com.google.android.feedback                     # 02. Przestanie działać formularz opinii Google.
+com.google.android.tv.bugreportsender           # 03. Przestanie działać wysyłanie raportów błędów Android TV.
+com.google.android.partnersetup                 # 04. Ograniczy integrację i konfigurację partnerów Google; skutki mogą ujawnić się po aktualizacji.
+com.google.android.onetimeinitializer           # 05. Wyłączy zadania pierwszej konfiguracji Google; może wpłynąć na ponowną konfigurację.
+android.autoinstalls.config.tcl.device          # 06. Dotyczy doboru lub instalacji aplikacji partnerów TCL przy konfiguracji urządzenia.
+
+# Fabryczny ekran główny i treści TCL
+com.google.android.tvrecommendations            # 07. Wyłączy dostarczanie rekomendacji fabrycznemu Android TV Home.
+com.google.android.leanbacklauncher.recommendations # 08. Wyłączy dodatkowy składnik rekomendacji starego launchera.
+com.tcl.partnercustomizer                       # 09. Na V606 znikały kafel TCL Channel, skrót TV Guard i ikona Wejścia na fabrycznym Home.
+com.tcl.messagebox                              # 10. Mogą zniknąć komunikaty i promocje wysyłane przez TCL.
+com.tcl.esticker                                # 11. Wyłączy nakładki reklamowe trybu sklepowego.
+
+# Aplikacje pomocnicze TCL
+com.tcl.useragreement                           # 12. Ekrany zgód TCL mogą być niedostępne przy konfiguracji usług producenta.
+com.tcl.android.webview                         # 13. Wyłączy wariant WebView TCL. Aktywny jest Google WebView; wpływ na starsze aplikacje TCL nie został sprawdzony.
+com.tcl.keyhelp                                 # 14. Mogą zniknąć podpowiedzi pilota i funkcje wirtualnych klawiszy TCL.
+
+# Media z USB
+com.tcl.ui_mediaCenter                          # 15. Wyłączy przeglądanie multimediów z USB w centrum TCL. Na V606 skrót w menu źródeł przestawał otwierać aplikację.
+com.tcl.copydatatotv                            # 16. Wyłączy pomocnik kopiowania plików do telewizora.
+
+# Przesyłanie obrazu i aktualizacje
+com.tcl.miracast                                # 17. Wyłączy bezprzewodowe klonowanie ekranu przez Miracast.
+com.tcl.MultiScreenInteraction_TV               # 18. Ograniczy sterowanie i udostępnianie multimediów z telefonu przez TCL T-Cast/MagiConnect.
+com.tcl.versionUpdateApp                        # 19. Może zniknąć sprawdzanie i instalowanie firmware’u z menu TV.
+
+# Mikrofon, Asystent i wyszukiwanie
+com.google.android.katniss                      # 20. Wyłączy wyszukiwanie głosowe Google; na V606 znikało też wyszukiwanie wpisywane na fabrycznym Home.
+com.google.android.speech.pumpkin               # 21. Ograniczy rozpoznawanie mowy offline.
+com.tcl.assistant                               # 22. Ograniczy obsługę funkcji telewizora przez Asystenta Google.
+com.tcl.micmanager                              # 23. Mikrofon i jego przycisk na pilocie mogą przestać działać.
+com.google.android.tv.assistant                 # 24. Wyłączy składnik obsługujący diodę sygnalizacyjną Asystenta.
+
+# Narzędzia i konto TCL
+com.tcl.tvweishi                                # 25. Wyłączy TV Guard. Na V606 był powiązany z zarządzaniem aplikacjami; wpływ na dalsze ekrany V645 niepotwierdzony.
+com.tcl.appmarket2                              # 26. Wyłączy sklep TCL. Sklep Google Play ma osobny pakiet. Na V606 sklep TCL włączano na czas instalacji launchera.
+# com.tcl.usercenter                            # 27. Konto TCL. Na tym V645 firmware włączył pakiet ponownie po restarcie.
+
+# Dostępność, druk, synchronizacja i wygaszacz
+com.google.android.marvin.talkback              # 28. Czytnik ekranu TalkBack będzie niedostępny.
+com.android.printspooler                        # 29. Wyłączy systemowe drukowanie z aplikacji.
+com.google.android.syncadapters.calendar        # 30. Wyłączy synchronizację Kalendarza Google z lokalną bazą kalendarza TV.
+com.google.android.syncadapters.contacts        # 31. Wyłączy synchronizację kontaktów Google z lokalną książką kontaktów TV.
+# com.google.android.backdrop                   # 32. Zachowaj domyślny wygaszacz Google Ambient/Backdrop.
+
+# Stan aplikacji pozostawionych poza listą wyłączeń na 50C715
+# com.google.android.apps.mediashell            # Chromecast pozostaje dostępny.
+# tv.wuaki.apptv                                # Rakuten TV był już wyłączony przed zastosowaniem profilu.
+
+# Dodatkowe aplikacje TCL wskazane na tym TV
+com.tcl.waterfall.overseas                      # TCL Channel
+# com.tcl.tv.tclhome_master                     # TCL Home. Po restarcie V645 przywrócił pakiet. Motyw ukrywa go na ekranie Home i w bibliotece.
+# com.tcl.notereminder                          # Przypomnienia TCL. V645 przywrócił pakiet po restarcie. Motyw ukrywa go na ekranie Home i w bibliotece.
+com.tcl.tv.tclhome_passive                      # Składnik TCL Home reagujący na start TV i logowanie do konta TCL.
+com.tcl.samba                                   # Usługa TCL z funkcją pobierania klatek obrazu na V645.
+com.tcl.partnercustomizer.resource              # Skróty i przewodnik sieciowy fabrycznego ekranu głównego.

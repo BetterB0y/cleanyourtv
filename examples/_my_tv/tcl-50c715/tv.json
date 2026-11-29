@@ -1,0 +1,6 @@
+{
+  "tv": "TCL 50C715 (BeyondTV2, V8-R851T02-LF1V645.018859)",
+  "os": "Android TV 9",
+  "brand": "TCL",
+  "notes": "Po restarcie Home wraca z Ustawień do CleanYourTV 3.6. Z pierwszych 31 pozycji 30 pozostało wyłączonych; firmware ponownie włączył com.tcl.usercenter. Wygaszacz Google Backdrop pozostaje włączony i domyślny. Live TV korzysta z com.tcl.tv, a tuner, AV i HDMI 1–3 są zarejestrowane przez com.tcl.tvinput. Po kolejnym restarcie TCL Channel pozostał wyłączony, a TCL Home został ponownie włączony przez firmware. Kafelek TCL Home jest ukryty w konfiguracji launchera. Stan z 29.11.2026 obejmuje 56 wyłączonych pakietów dla użytkownika 0, w tym 23 wyłączone już przed zastosowaniem profilu. Plik config.json zawiera aktywny motyw launchera."
+}
